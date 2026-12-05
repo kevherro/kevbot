@@ -128,22 +128,28 @@ is less playbook coverage (no arena or
 Graphite autopilot in v0.2). `/interrogate` exists; it runs the
 `reviewers` list on this parent, not a vendor mix.
 
-Ideas still flow one way, rewritten rather than copied. The last
-review covered pstack in `cursor/plugins` through `4ec7ffa`
-(2026-10-22). Not taken from that pass: `statechart` (a large
-TLA+-to-Mermaid toolkit; revisit if formal checks become routine
-here) and `poteto-help` (`/help` and `/setup-kevbot` cover it). The
-next sync starts from that commit:
-`git log 4ec7ffa..origin/main -- pstack`.
+Ideas still flow one way, rewritten rather than copied. The last full
+review covered pstack in `cursor/plugins` through `aa9d1df`
+(2026-12-04). That pass adapted `/reframe`, `/no-prose`, the `eval`
+playbook's blinding and ablation controls, `references/worker.md` for
+spawned children, single-pass `/reflect` and `/how` (with playbooks
+tracing code directly), `/sharpen`'s prototype-first rule, empirical-fork
+prototyping, and the `xhigh` effort cap. Unlike pstack's Opus-first
+defaults, kevbot routes Neon-first (`gemini-4-neon-xhigh` for code and
+judgment, Fable 5.2 panel-only or after two failed primary runs, and
+cross-vendor judges across Google and Anthropic). Not taken: `statechart`
+(Pele renderer, TLA+ compiler, and Lean 4 proof compilation; revisit if
+formal checks become routine here), `ketchup-video`, `poteto-help`
+(`/help` and `/setup-kevbot` cover it), and Cursor-specific stack or
+panel workflows. The next sync starts from that commit:
+`git log aa9d1df..origin/main -- pstack`.
 
-The 2026-11-07 updates selectively adapted review verification,
-failure attribution, verification scope, measurement planning, and
-task framing from `ab1f702`, along with rejection memory and
-nonblocking worker follow-ups, plus durable reflection edits from
-`7054003`. Reproduced failures carry more weight than reviewer
-agreement; choosing a threshold before measuring limits hindsight;
-durable skill copies survive plugin updates. This was a partial
-sync, so the full-review baseline remains `4ec7ffa`.
+Earlier selective updates from `ab1f702` and `7054003` adapted review
+verification, failure attribution, verification scope, measurement
+planning, task framing, rejection memory, nonblocking worker follow-ups,
+and durable reflection edits. Reproduced failures carry more weight than
+reviewer agreement; choosing a threshold before measuring limits
+hindsight; durable skill copies survive plugin updates.
 
 Keeping the user's goal visible through delegation and reporting
 makes it easier to spot work that drifted from the request. The

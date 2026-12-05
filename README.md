@@ -96,7 +96,9 @@ Put that in a user or project instructions file your harness loads.
 | `/bro` | Restate the last message plainly |
 | `/unslop` | Cut AI tells from prose |
 | `/no-comments` | Strip narrative comments |
+| `/no-prose` | Audit Markdown, encode checks, prune by ablation |
 | `/reflect` | Mine this session into skill edits |
+| `/reframe` | Learn expert terms and rewrite a problem description |
 | `/show-me-your-work` | Decision log for long runs |
 | `/make-bot-ui` | Local page that wakes agent work |
 | `/nudge` | Nudge every N minutes; Yes writes a team update |
@@ -113,7 +115,7 @@ Put that in a user or project instructions file your harness loads.
 | `/benjify` | Animated product-UI scene in an iPhone app (SwiftUI) |
 
 Playbooks behind `/kevbot`: `investigate`, `fix`, `build`,
-`reshape`, `leave-running`.
+`reshape`, `eval`, `leave-running`.
 
 `/prove` prefers `<repo>/.agents/skills/verify-<app>/`, then an
 existing harness, then a one-off invocation. Create writes that

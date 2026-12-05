@@ -24,13 +24,24 @@ the same directories. Do not run `install.sh` unless the user asks.
 ## 2. Models
 
 Read `~/.agents/kevbot-models.md` if it exists. Otherwise start from
-the default shape in
-the **kevbot** skill's `references/models.md`.
+the Neon-first defaults in the **kevbot** skill's `references/models.md`,
+filtered to slugs observed in this session's selectable model list. If
+model selection is unavailable, keep `inherit-parent` for `code` and
+`judgment` and leave `reviewers` empty.
 
-Show the current mapping (`code`, `judgment`, `reviewers`). Ask
-whether to keep inherit-parent for everything or set specific slugs
-this session can actually run. Never write a slug you have not seen
-in this session's model list.
+Show the current mapping (`code`, `judgment`, `reviewers`). When
+explicit slugs are selectable, offer budgets on the `xhigh` > `high` >
+`medium` > `low` ladder (capped at `xhigh`, no `max`):
+
+- `large`: defaults (`gemini-4-neon-xhigh` for `code` and `judgment`;
+  panel seats at `gemini-4-neon-xhigh`, `claude-opus-5-5-high-fast`,
+  `claude-fable-5-2-high`)
+- `medium`: one step lower per role
+- `small`: two steps lower per role
+
+Ask whether to accept the mapping, pick a budget, switch to
+`inherit-parent`, or change specific roles. Never write a slug you have
+not seen in this session's model list.
 
 Write `~/.agents/kevbot-models.md` in the shape from
 the **kevbot** skill's `references/models.md`.

@@ -35,8 +35,7 @@ the final reply can simply confirm the change.
 
 1. Open a todo list. First item: read the Principles index below.
 2. Match a playbook. Open its file. Copy its steps into the todo list
-   verbatim, before any task-specific todos. A skipped step stays in
-   the list with `skip: <reason>`.
+   verbatim, before any task-specific todos.
 3. Name each principle that changes a decision, and the choice it
    changed. Cite only leaves you read this session. A citation with no
    decision is a miss.
@@ -52,6 +51,7 @@ a second dispatcher.
 | Defect to reproduce and fix | [playbooks/fix.md](playbooks/fix.md) |
 | New or changed behavior | [playbooks/build.md](playbooks/build.md) |
 | Behavior-preserving restructure | [playbooks/reshape.md](playbooks/reshape.md) |
+| Test a skill, rule, or prompt change before promoting | [playbooks/eval.md](playbooks/eval.md) |
 | User is leaving; drive to a finish condition | [playbooks/leave-running.md](playbooks/leave-running.md) |
 
 ## Principles
@@ -115,7 +115,14 @@ Read the leaf in full when you apply it.
 
 ## Routing
 
-- Nontrivial subsystem you do not yet understand: the **how** skill.
+- Fork an experiment can settle (behavior, timing, layout, output):
+  prototype it to decide instead of asking. Reserve questions for
+  product or preference calls no experiment can settle.
+- Starting any child worker: line 1 of its kickoff is
+  `Read <abs-path>/references/worker.md before anything else.`, per
+  [references/harness.md](references/harness.md).
+- Second opinion: run the same prompt on another vendor's model per
+  [references/models.md](references/models.md).
 - After implementation or a claimed fix: the **prove** skill.
 - No project `verify-*` skill, and the repo has a runnable app:
   **create-verification-skill**. Prove offers this once; do not
@@ -133,6 +140,8 @@ Read the leaf in full when you apply it.
   or regression: **benchmark-checklist**.
 - The user corrected the same mistake twice: **correct**.
 - Adversarial review of a change: **interrogate**.
+- Learn expert terms for what you are building: **reframe**. Audit and
+  prune agent-facing Markdown: **no-prose**.
 - Catch-up on recent work: **recall**. Catch-up within this chat:
   **ketchup**. Teach-me: **teach**. Explicit TDD: **tdd**.
 - Opening a PR, committing, pushing, or contacting anyone: only when

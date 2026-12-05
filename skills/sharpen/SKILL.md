@@ -22,8 +22,10 @@ Work out these four first, specific to this task:
 4. What outside check, not you and not the user, would show the
    result is right?
 
-Then rewrite the prompt so it asks for exactly that. Leave the
-user's own decisions open; do not decide them in the rewrite.
+Then rewrite the prompt so it asks for exactly that. Have the rewritten
+prompt tell the agent to prototype any choice an experiment can settle
+and recommend an option from what it observed. Leave product or
+preference choices that no experiment can settle open for the user.
 
 **Reply:** only the rewritten prompt, in a fenced block. The four
 answers shape it; they are not the deliverable.

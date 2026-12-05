@@ -68,9 +68,13 @@ The shared contract below still decides whether to reuse a worker.
 1. The parent session owns every spawn. Children never spawn.
 2. Each writer gets its own worktree or output directory. Shared
    writable paths across siblings are forbidden.
-3. A child prompt is self-contained: the user's overall goal, the
-   child's scope, how to verify, where to write, what to report. Frame it per
-   [Task framing](../SKILL.md#task-framing). File pointers, not pasted dumps.
+3. Start every child kickoff with line 1:
+   `Read <abs-path>/references/worker.md before anything else.`, using
+   the absolute path to [worker.md](worker.md) in the discovered
+   **kevbot** skill directory. Keep the rest self-contained: the user's
+   overall goal, the child's scope, how to verify, where to write, and
+   what to report. Frame it per [Task framing](../SKILL.md#task-framing).
+   File pointers, not pasted dumps.
 4. Review the child's diff yourself. Do not pass through its summary.
 5. A missing model, failed child, or dropped worker is a named dropout.
    Use only fallbacks declared in [models.md](models.md), and name them

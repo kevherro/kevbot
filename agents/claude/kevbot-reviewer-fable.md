@@ -1,7 +1,7 @@
 ---
 name: kevbot-reviewer-fable
 description: >
-  Kevbot reviewer pinned to Fable 5.1 at high effort. Runs isolated
+  Kevbot reviewer pinned to Fable 5.2 at high effort. Runs isolated
   reproductions for /interrogate and follows other review briefs.
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: fable

@@ -9,23 +9,53 @@ means inherit the parent session model.
 
 ```text
 # kevbot model overrides. Delete a line to inherit the parent.
-code: inherit-parent
-judgment: inherit-parent
-reviewers:
+code: gemini-4-neon-xhigh > claude-opus-5-5-xhigh-fast > inherit-parent
+judgment: gemini-4-neon-xhigh > claude-opus-5-5-xhigh-fast > inherit-parent
+reviewers: gemini-4-neon-xhigh, claude-opus-5-5-high-fast, claude-fable-5-2-high
 ```
 
 - `inherit-parent` and `auto` mean: omit any child model field.
-- `code` is mechanical implementation.
+- `code` is implementation, fixes, and refactoring.
 - `judgment` is design, prose, and synthesis.
 - An entry may also name an agent type this session can spawn, when
   that definition pins model and effort. Spawn it by type and omit
   the model field.
-- Any slug may name declared fallbacks with `>`: `fable > opus` runs
-  `fable`, else `opus`. The first runnable slug wins; report which one
+- Any slug may name declared fallbacks with `>`: `neon > opus` runs
+  `neon`, else `opus`. The first runnable slug wins; report which one
   ran and any skipped. None runnable is a dropout.
 - `reviewers` is an optional comma-separated list. `/interrogate`
   spawns one child per entry under its workspace rules. An empty list
   means no panel; the parent reviews.
+
+## Neon-first defaults
+
+When the session exposes selectable model slugs, route Neon-first and
+cap every role at `xhigh` (no role runs at `max`):
+
+- **Code, prose, and judgment:** Gemini 4 Neon at `xhigh`
+  (`gemini-4-neon-xhigh`, or the session's documented Neon `xhigh`
+  slug).
+- **Routine mechanical edits and verification:** step down one level to
+  `high` (`gemini-4-neon-high`; `claude-opus-5-5-high-fast` if using an
+  Opus fallback). Helpers that only dispatch, poll, or pack results run
+  at `medium`.
+- **Fable 5.2 is an exception.** Outside a panel, Fable 5.2
+  (`claude-fable-5-2-high`) runs only when the user names it for the
+  task or after two primary (`xhigh`) runs of the same brief fail their
+  check. State which. Difficulty alone never qualifies.
+- **Diverse panels:** one seat per model family: Gemini 4 Neon
+  (`gemini-4-neon-xhigh`), Opus 5.5 (`claude-opus-5-5-high-fast`), and
+  Fable 5.2 (`claude-fable-5-2-high`), keeping only identifiers
+  selectable in this session.
+- **Cross-vendor second opinions and eval judges:** pick a model from a
+  different vendor than the parent or candidate. Fable and Opus share
+  one vendor (Anthropic/Claude); Gemini 4 Neon is another vendor
+  (Google). When Neon is the parent or candidate, a Claude model (such
+  as Opus 5.5) serves as the cross-vendor judge or second opinion; when
+  Claude is the parent or candidate, Gemini 4 Neon does. An
+  `inherit-parent` or `auto` entry never acts as a cross-vendor judge.
+  When no other-vendor model can run, skip the judge and report the
+  dropout.
 
 ## Resolution
 
@@ -66,12 +96,18 @@ capability evidence explicitly shows it is supported.
 
 ## Effort
 
-When the session exposes a reasoning-effort or speed setting for
-children, pick it per job. Start from the role's default. Raise one
-step for the hardest or subtlest work, lower for routine work. Use a
-fast mode only when someone is blocked on the result now. Change the
-effort, not the model family, so a reviewer panel stays diverse. After
-one rejected adjustment, use the role's default only if the rejection
-record permits it. If that choice was already rejected or is rejected
-now, continue through Resolution to the declared fallbacks. Do not
-cycle through more adjusted settings or retry an identical default.
+When the session exposes a reasoning-effort setting for children, pick
+it per job on the ladder `xhigh` > `high` > `medium` > `low`. Cap every
+role at `xhigh`; never run a role at `max`.
+
+Start from the role's default. Panel seats keep their listed level. For
+other roles, raise one step up to `xhigh` for the hardest or subtlest
+work, and lower one or two steps for routine, verification, or dispatch
+work. Change the effort, not the model family, so a reviewer panel stays
+diverse. Gemini 4 Neon and Fable 5.2 have no fast slug; when Opus 5.5 is
+selected, its `-fast` slug is the default.
+
+After one rejected adjustment, use the role's default only if the
+rejection record permits it. If that choice was already rejected or is
+rejected now, continue through Resolution to the declared fallbacks. Do
+not cycle through more adjusted settings or retry an identical default.

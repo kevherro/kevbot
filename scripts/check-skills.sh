@@ -71,13 +71,14 @@ else
   done
 fi
 
-for pb in investigate fix build reshape leave-running; do
+for pb in investigate fix build reshape eval leave-running; do
   if [[ ! -f "$ROOT/skills/kevbot/playbooks/$pb.md" ]]; then
     fail "missing playbook $pb.md"
   fi
 done
 
 for f in \
+  skills/kevbot/references/worker.md \
   skills/create-verification-skill/SKILL.md \
   skills/create-verification-skill/references/location.md \
   skills/create-verification-skill/references/generated-skill.md \

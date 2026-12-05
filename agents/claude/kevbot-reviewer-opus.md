@@ -1,11 +1,11 @@
 ---
 name: kevbot-reviewer-opus
 description: >
-  Kevbot reviewer pinned to Opus 5.5 at max effort. Runs isolated
+  Kevbot reviewer pinned to Opus 5.5 at high effort. Runs isolated
   reproductions for /interrogate and follows other review briefs.
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: opus
-effort: max
+effort: high
 ---
 
 # kevbot-reviewer-opus

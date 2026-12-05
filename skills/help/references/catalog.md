@@ -17,6 +17,7 @@
 | `/maintain-verification-skill` | Keep a project's verify-* skill and feature map honest: source pass per feature, one live drive of every feature, proven corrections only. |
 | `/make-bot-ui` | Build a local page whose buttons start agent work through an available CLI or API, keeping secrets on the server. |
 | `/no-comments` | Delete comments that narrate code; keep or encode the ones that constrain. |
+| `/no-prose` | Audit unstructured agent-facing Markdown, move enforceable rules into code, types, lints, or tests, and prune surviving prose by blinded ablation. |
 | `/nudge` | Recurring check-in in this session: ask whether to write a paste-ready team update. |
 | `principle-attack-the-premise` | Two fixes on one belief failed the same check; test the belief before a third. |
 | `principle-boundary-discipline` | Validate at the edge and trust internal types. |
@@ -45,6 +46,7 @@
 | `/prove` | Verify a change against the real artifact the user will run, not a proxy. |
 | `/recall` | Rebuild recent working context from this harness's sessions and live git/gh state. |
 | `/reflect` | Mine this session for durable lessons and route them into skill edits. |
+| `/reframe` | Find the expert vocabulary for what you are building, borrow from neighboring domains that solved the same shape, and rewrite your description with those terms. |
 | `/setup-kevbot` | Configure kevbot for this machine: check the install, write optional model overrides, and show how to make /kevbot the default. |
 | `/sharpen` | Make a task deeper rather than larger, then return a rewritten prompt. |
 | `/show-me-your-work` | Keep an append-only TSV decision log for long or unattended runs. |

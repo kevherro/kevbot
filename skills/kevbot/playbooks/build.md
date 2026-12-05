@@ -4,8 +4,8 @@ New or changed behavior.
 
 ## Steps
 
-1. Run **how** on the existing path this behavior will join. If the
-   path is missing, say that and sketch only the seam you will add.
+1. Trace the existing path this behavior will join. If the path is
+   missing, say that and sketch only the seam you will add.
 2. Apply **named-shape**. Write the data and the invariant first
    (type, struct, table, state machine). Code comes after.
 3. Apply **smallest-change**. Ship the smallest complete behavior that

@@ -6,7 +6,7 @@ Behavior-preserving restructure: rename, extract, inline, move, dedupe.
 
 1. State the behavior that must not change, and how you will know
    (tests, a command, a UI path).
-2. Run **how** on the current shape. Name the boundary you are moving.
+2. Trace the current shape directly. Name the boundary you are moving.
 3. Apply **smallest-change** and **one-home**. Prefer delete and
    inline over a new wrapper. One owner for the fact you are moving.
 4. Make the structural change with no behavior change in the same
