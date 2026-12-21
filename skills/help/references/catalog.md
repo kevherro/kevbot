@@ -3,7 +3,7 @@
 | `/benchmark-checklist` | Plan and vet a performance measurement before running or reporting it: limiter, tuning, physical limits, errors, repeatability, relevance, and whether the work ran. |
 | `/benjify` | Build miniature, animated product-UI scenes inside an iPhone app with SwiftUI: onboarding, feature explainers, empty states. |
 | `/bro` | Restate the last assistant message in plain language. |
-| `/chaos` | Stress-test the current PR, fix confirmed bugs locally, and try to break the fixes. |
+| `/chaos` | Test the current PR for reliability bugs and fix them locally. |
 | `/correct` | Turn the mistakes agents repeat in this repo into ones they cannot make, preferring the strongest enforcement that fits. |
 | `/create-formal-verification-skill` | Write a repo-local formal-<area> skill that machine-checks one high-stakes promise tests rarely exercise, using the verifier that fits the question. |
 | `/create-verification-skill` | Generate a project-local verify-<app> skill that drives this repo's real app the way a user does. |

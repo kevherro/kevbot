@@ -36,8 +36,8 @@ the final reply can simply confirm the change.
 If the user wants a decision about what to build or how it should work
 without implementation, run **design** and stop here.
 
-If the user wants to stress-test the current PR and fix what breaks,
-run **chaos** and stop here.
+If the user wants to test the current PR for reliability bugs and fix
+them locally, run **chaos** and stop here.
 
 1. Open a todo list. First item: read the Principles index below.
 2. Match a playbook. Open its file. Copy its steps into the todo list

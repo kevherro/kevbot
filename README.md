@@ -91,7 +91,7 @@ Put that in a user or project instructions file your harness loads.
 | `/prove` | Exercise the real artifact |
 | `/figure-it-out` | No narrower playbook fits |
 | `/interrogate` | Reproduce and verify review findings |
-| `/chaos` | Stress-test the current PR, fix bugs, and try to break the fixes |
+| `/chaos` | Test the current PR for reliability bugs and fix them locally |
 | `/recall` | Catch up on recent work |
 | `/teach` | Explain so a person understands |
 | `/tdd` | Failing check before production code |
