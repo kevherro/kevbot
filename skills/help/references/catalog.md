@@ -6,6 +6,7 @@
 | `/correct` | Turn the mistakes agents repeat in this repo into ones they cannot make, preferring the strongest enforcement that fits. |
 | `/create-formal-verification-skill` | Write a repo-local formal-<area> skill that machine-checks one high-stakes promise tests rarely exercise, using the verifier that fits the question. |
 | `/create-verification-skill` | Generate a project-local verify-<app> skill that drives this repo's real app the way a user does. |
+| `/design` | Recommend a design and explain the tradeoffs in prose without changing files. |
 | `/figure-it-out` | Design and run an auditable playbook when no narrower kevbot playbook fits. |
 | `/help` | Print a table of the current kevbot skills and a short description of each. |
 | `/how` | Walk through how a subsystem works now, with runtime flow, types, and the non-obvious parts. |

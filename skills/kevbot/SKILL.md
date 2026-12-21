@@ -33,6 +33,9 @@ the final reply can simply confirm the change.
 
 ## Start
 
+If the user wants a decision about what to build or how it should work
+without implementation, run **design** and stop here.
+
 1. Open a todo list. First item: read the Principles index below.
 2. Match a playbook. Open its file. Copy its steps into the todo list
    verbatim, before any task-specific todos.
