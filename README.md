@@ -87,6 +87,7 @@ Put that in a user or project instructions file your harness loads.
 | `/kevbot` | Non-trivial engineering work |
 | `/help` | List kevbot skills |
 | `/design` | Decide what to build and why, in prose only |
+| `/hard` | Search the literature and the web, then test competing ideas |
 | `/how` | Walk a subsystem, read-only |
 | `/prove` | Exercise the real artifact |
 | `/figure-it-out` | No narrower playbook fits |

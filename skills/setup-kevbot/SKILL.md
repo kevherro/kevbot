@@ -29,7 +29,8 @@ filtered to slugs observed in this session's selectable model list. If
 model selection is unavailable, keep `inherit-parent` for `code` and
 `judgment` and leave `reviewers` empty.
 
-Show the current mapping (`code`, `judgment`, `reviewers`). When
+Show the current mapping (`code`, `judgment`, `reviewers`) and any
+`research` override for `/hard`. Preserve it unless asked to change it. When
 explicit slugs are selectable, offer budgets on the `xhigh` > `high` >
 `medium` > `low` ladder (capped at `xhigh`, no `max`):
 

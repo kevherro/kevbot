@@ -33,6 +33,9 @@ the final reply can simply confirm the change.
 
 ## Start
 
+If the user invokes `/hard` or explicitly wants broad web research
+followed by experiments or prototypes, run **hard** and stop here.
+
 If the user wants a decision about what to build or how it should work
 without implementation, run **design** and stop here.
 
