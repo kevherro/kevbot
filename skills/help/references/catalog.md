@@ -9,6 +9,7 @@
 | `/create-verification-skill` | Generate a project-local verify-<app> skill that drives this repo's real app the way a user does. |
 | `/design` | Recommend a design and explain the tradeoffs in prose without changing files. |
 | `/figure-it-out` | Design and run an auditable playbook when no narrower kevbot playbook fits. |
+| `/hard` | Search the web broadly, synthesize the evidence, then run experiments or prototypes to settle a hard question. |
 | `/help` | Print a table of the current kevbot skills and a short description of each. |
 | `/how` | Walk through how a subsystem works now, with runtime flow, types, and the non-obvious parts. |
 | `/in-your-own-words` | Play back the user's goal and the problem behind it before any work. |

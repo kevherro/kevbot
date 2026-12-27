@@ -2,13 +2,13 @@
 
 Optional override file: `~/.agents/kevbot-models.md`.
 
-`/setup-kevbot` writes it. A missing file, or a missing role line,
-means inherit the parent session model.
+`/setup-kevbot` writes it. See [Resolution](#resolution) for defaults
+when the file or a role line is missing.
 
 ## Shape
 
 ```text
-# kevbot model overrides. Delete a line to inherit the parent.
+# kevbot model overrides. Delete a line to use the default.
 code: gemini-4-neon-xhigh > claude-opus-5-5-xhigh-fast > inherit-parent
 judgment: gemini-4-neon-xhigh > claude-opus-5-5-xhigh-fast > inherit-parent
 reviewers: gemini-4-neon-xhigh, claude-opus-5-5-high-fast, claude-fable-5-2-high
@@ -59,13 +59,15 @@ cap every role at `xhigh` (no role runs at `max`):
 
 ## Resolution
 
-1. If the file does not exist, inherit the parent for every role.
-2. Use a role's line when present.
+1. Use a role's line when present, including explicit `inherit-parent`.
+2. Otherwise inherit the parent. For `/hard` only, try these preferences
+   before inheritance, using the session's documented model names:
+   - Web research (`research`): DeepSeek.
+   - Synthesis (`judgment`): Neon at `xhigh`, then Carbon at `xhigh`.
 3. Skip choices this session cannot run or has already rejected, per
    the record below, and try the next declared fallback. With none
-   left, report a dropout for that lane. Do not substitute a model
-   the file does not name, including the parent unless inheritance
-   is declared.
+   left, report a dropout for that lane. An explicit role line replaces
+   its entire default chain, including parent inheritance.
 
 Use only model identifiers documented as selectable in this session.
 If selection is unavailable, inherit the parent for default work and
